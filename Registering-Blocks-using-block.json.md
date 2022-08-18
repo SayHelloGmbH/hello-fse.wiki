@@ -78,6 +78,8 @@ Add the `src/Blocks/CustomBlock/block.json` file. A full example of the metadata
 
 You can either create the edit and view scripts manually, or use the following Gulp tasks. Add the styles to _src/Blocks/CustomBlock/src/edit.scss_ and _src/Blocks/CustomBlock/src/view.scss_ as appropriate. The build process will create the _dist_ folder automatically.
 
+WordPress Core enqueues the asset files automatically: you don't need to enqueue them in your code.
+
 ### Styles
 
 Add the following task file as _.build/gulp/task-block-styles.js_.
@@ -138,3 +140,11 @@ gulp.watch(`${config.blockStylesSrc}/*.{scss,css,js}`, settings, gulp.series(blo
 ### Scripts
 
 _**To follow.**_
+
+### Build
+
+Use `npm run` as usual.
+
+## In a plugin
+
+If you're implementing this code to a plugin, use the same file structure, but change the PHP namespaces as appropriate. 
