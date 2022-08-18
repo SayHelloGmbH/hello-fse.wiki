@@ -120,7 +120,10 @@ export const task = config => {
 };
 ```
 
-Import it in gulpfile.babel.js…
+* Add `blockStylesSrc` to the config object in gulpfile.babel.js with the value `./src/Blocks/**/src/**/styles`
+* Add `blockStylesDist` to the config object with the value `./src/Blocks/`.
+
+Import the task file in gulpfile.babel.js…
 
 ```javascript
 import { task as taskGutenberg } from './assets/gulp/task-gutenberg';
@@ -131,8 +134,6 @@ import { task as taskGutenberg } from './assets/gulp/task-gutenberg';
 ```javascript
 gulp.watch(`${config.blockStylesSrc}/*.{scss,css,js}`, settings, gulp.series(block_styles));
 ```
-
-Add `blockStylesSrc` to the config object with the value `./src/Blocks/**/src/**/styles` and add `blockStylesDist` to the config object with the value `./src/Blocks/`.
 
 ### Scripts
 
