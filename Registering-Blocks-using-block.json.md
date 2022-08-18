@@ -73,3 +73,67 @@ Add the `src/Blocks/CustomBlock/block.json` file. A full example of the metadata
     "style": "file:./dist/styles/view.min.css"
 }
 ```
+
+## Assets
+
+You can either create the edit and view scripts manually, or use the following Gulp tasks. Add the styles to _src/Blocks/CustomBlock/src/edit.scss_ and _src/Blocks/CustomBlock/src/view.scss_ as appropriate. The build process will create the _dist_ folder automatically.
+
+### Styles
+
+Add the following task file as _.build/gulp/task-block-styles.js_.
+
+```javascript
+import gulp from 'gulp';
+import cleanCSS from 'gulp-clean-css';
+import autoprefixer from 'gulp-autoprefixer';
+import rename from 'gulp-rename';
+const sass = require('gulp-sass')(require('sass'));
+
+export const task = config => {
+    return (
+        gulp.src([`${config.blockStylesSrc}/*.scss`, `!_${config.blockStylesSrc}/*.scss`])
+            .pipe(
+                sass({
+                    includePaths: ['./node_modules/'],
+                }).on('error', sass.logError)
+            )
+            .pipe(autoprefixer())
+            .pipe(
+                rename(function (path) {
+                    return {
+                        dirname:
+                            config.blockStylesDist.replace('./', '') +
+                            path.dirname.replace('/src', '/dist'),
+                        basename: path.basename,
+                        extname: path.extname,
+                    };
+                })
+            )
+            .pipe(gulp.dest('./'))
+            .on('error', config.errorLog)
+            // minify
+            .pipe(cleanCSS())
+            .on('error', config.errorLog)
+            .pipe(rename({ suffix: '.min' }))
+            .pipe(gulp.dest('./'))
+    );
+};
+```
+
+Import it in gulpfile.babel.js…
+
+```javascript
+import { task as taskGutenberg } from './assets/gulp/task-gutenberg';
+```
+
+…and add it to the watch task…
+
+```javascript
+gulp.watch(`${config.blockStylesSrc}/*.{scss,css,js}`, settings, gulp.series(block_styles));
+```
+
+Add `blockStylesSrc` to the config object with the value `./src/Blocks/**/src/**/styles` and add `blockStylesDist` to the config object with the value `./src/Blocks/`.
+
+### Scripts
+
+_**To follow.**_
