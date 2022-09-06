@@ -128,7 +128,9 @@ export const task = config => {
 Import the task file in gulpfile.babel.js…
 
 ```javascript
-import { task as taskGutenberg } from './assets/gulp/task-gutenberg';
+import { task as taskBlockStyles } from './.build/gulp/task-block-styles';
+
+export const block_styles = () => taskBlockStyles(config);
 ```
 
 …and add it to the watch task…
@@ -143,7 +145,7 @@ _**To follow.**_
 
 ### Build
 
-Use `npm run` as usual.
+Use `npm start` as usual.
 
 ## In a plugin
 
